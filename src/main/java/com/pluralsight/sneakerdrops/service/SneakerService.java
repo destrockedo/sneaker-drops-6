@@ -19,10 +19,18 @@ public class SneakerService {
         // Retrieves all sneakers from the database
         List<Sneaker> sneakers = sneakerRepository.findAll();
 
+        // If no brand, get every sneaker
+        if (brand == null) {
+            sneakers = sneakerRepository.findAll();
+        } else {
+            // else, get sneakers matching the brand
+            sneakers = sneakerRepository.findByBrand(brand);
+        }
+
         return sneakers.stream()
 
                 // Filters by brand, or skips if brand is null
-                .filter(sneaker -> brand == null || sneaker.getBrand().equalsIgnoreCase(brand))
+                //.filter(sneaker -> brand == null || sneaker.getBrand().equalsIgnoreCase(brand))
 
                 // Keeps sneakers at or above the minimum price
                 .filter(sneaker -> minPrice == null || sneaker.getPrice().compareTo(minPrice) >= 0)
